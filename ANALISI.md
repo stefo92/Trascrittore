@@ -64,6 +64,7 @@ Trascrittore è un'applicazione desktop scritta in Rust che:
 
 - Elaborazione al 100% locale. L'unico accesso alla rete è il download dei modelli, solo su richiesta esplicita dell'utente, da Hugging Face (repository ufficiale whisper.cpp) via HTTPS.
 - Download in file temporaneo `.part`, rinominato solo a completamento e con verifica della dimensione.
+- Download a blocchi da 16 MB con richieste HTTP `Range`, al massimo 5 minuti per blocco (serve almeno circa 55 kB/s), fino a 5 tentativi per blocco con attesa crescente. Un download interrotto riprende dai byte già salvati nel `.part`; l'annullamento lo elimina. Se il server ignora `Range` si scarica il file intero. (Un limite di 60 secondi sull'intero file interrompeva i download dei modelli grandi.)
 
 ### 4.3 Prestazioni
 
